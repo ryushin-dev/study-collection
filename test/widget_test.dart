@@ -15,15 +15,15 @@ void main() {
     expect(find.text('Study手帳をつくる'), findsOneWidget);
   });
 
-  testWidgets('手帳選択に10秒デバッグが表示される', (tester) async {
+  testWidgets('手帳作成を開始すると写真設定画面が表示される', (tester) async {
     final state = AppState()..initialized = true;
     await tester.pumpWidget(StudyCollectionApp(state: state));
 
     await tester.tap(find.text('Study手帳をつくる'));
     await tester.pump(const Duration(milliseconds: 400));
 
-    expect(find.text('10秒デバッグ'), findsOneWidget);
-    expect(find.text('10秒で完成'), findsOneWidget);
+    expect(find.text('写真を選択'), findsOneWidget);
+    expect(find.text('この手帳をはじめる'), findsOneWidget);
   });
 
   testWidgets('計測を記録せず取り消せる', (tester) async {

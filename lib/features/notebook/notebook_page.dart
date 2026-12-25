@@ -180,7 +180,8 @@ class _NotebookPageState extends State<NotebookPage> {
                       initialValue: countdownSeconds,
                       decoration: const InputDecoration(labelText: '集中時間'),
                       items: const [
-                        DropdownMenuItem(value: 10, child: Text('10秒・POC用')),
+                        if (kDebugMode)
+                          DropdownMenuItem(value: 10, child: Text('10秒・POC用')),
                         DropdownMenuItem(value: 900, child: Text('15分')),
                         DropdownMenuItem(value: 1500, child: Text('25分')),
                         DropdownMenuItem(value: 1800, child: Text('30分')),
